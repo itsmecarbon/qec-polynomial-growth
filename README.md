@@ -11,6 +11,7 @@ Preprint, not peer reviewed. Licence CC BY 4.0.
 | v2 (latest) | 31 Dec 2026 | [10.5281/zenodo.25821095](https://doi.org/10.5281/zenodo.25821095) | [PDF](v2/Andrews_2026_QEC_polynomial_growth_v2.pdf), [LaTeX](v2/Andrews_2026_QEC_polynomial_growth_v2.tex) |
 | v1 | 26 Dec 2026 | [10.5281/zenodo.25646899](https://doi.org/10.5281/zenodo.25646899) | [PDF](v1/Andrews_2026_QEC_polynomial_growth_v1.pdf), [LaTeX](v1/Andrews_2026_QEC_polynomial_growth_v1.tex) |
 | All versions | | [10.5281/zenodo.25646898](https://doi.org/10.5281/zenodo.25646898) | |
+| alphaXiv | 31 Dec 2026 | [alphaxiv.org/abs/2612.quantum-codes-polynomial-growth-graphs](https://www.alphaxiv.org/abs/2612.quantum-codes-polynomial-growth-graphs) | discussion page (v2 PDF) |
 
 Site page: [carbonailabs.in/papers/quantum-codes-polynomial-growth/](https://carbonailabs.in/papers/quantum-codes-polynomial-growth/)
 
