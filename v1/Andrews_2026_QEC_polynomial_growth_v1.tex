@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\newtheorem{theorem}{Theorem}\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Property}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}_2}
+\title{Quantum codes on polynomial-growth graphs without doubling:\\ tight bounds and a logarithmic gain over doubling geometry}
+\author{Ajay Andrews\\ Carbon AI Labs, Chennai}
+\date{Preprint v1, 26 December 2026. Not peer reviewed.}
+\begin{document}\maketitle
+
+\begin{abstract}
+Lu and Ding recently proved that a stabilizer code whose check connectivity graph satisfies $|B(v,r)|=O(r^\beta)$ \emph{and} is doubling obeys $d=O(n^{1-1/\beta})$ and $kd^{2/(\beta-1)}=O(n)$, and asked what happens without doubling.
+We show:
+(A) under polynomial growth alone ($\beta>1$), $d=O(n^{1-1/\beta}\log n)$ and $kd^{2/(\beta-1)}=O(n\log^{2+2/(\beta-1)}n)$;
+(B) for every $\beta>2$ there are explicit qLDPC families with $|B(v,r)|=O(r^\beta)$, non-doubling, and
+$d=\Theta(n^{1-1/\beta}\log n)$, $k=\Theta(n^{1-2/\beta}\log^2 n)$.
+Thus both bounds in (A) are tight, the doubling hypothesis is essential, and the gain is exactly the number of uniform scales.
+The codes in (B) are subdivided good qLDPC codes (Lin--Wills--Hsieh), read in their intrinsic metric rather than embedded in $\mathbb{Z}^\beta$. We give a self-contained proof of the distance step.
+\end{abstract}
+
+\section{Setting}
+A stabilizer code $[[n,k,d]]$, $k\ge1$, has connectivity graph $G$ on its qubits: two qubits are adjacent if they share a listed generator.
+We assume only $|B_G(v,r)|\le Cr^\beta$ for all $v$ and all $r\ge1$, with $\beta>1$ in Theorem~\ref{A} and $\beta>2$ in Theorem~\ref{B}. (Lu and Ding assume $\beta\ge2$ together with uniform doubling [LD, Thm.~1.1].)
+Constants depend only on $(\beta,C)$ and on the code family's degree bounds.
+
+We use the standard facts on correctable sets (Bravyi--Terhal; Bravyi--Poulin--Terhal; as stated in Baspin--Guruswami--Krishna--Li, arXiv:2307.03283, Lemma 2.3):
+\begin{itemize}
+\item \emph{Trivial}: a subset of a correctable set is correctable.
+\item \emph{Distance}: every set of size $<d$ is correctable.
+\item \emph{Union}: a union of pairwise non-adjacent correctable sets is correctable.
+\item \emph{Expansion}: if $U$ is correctable and $T\supseteq\partial^+U$ is correctable, then $U\cup T$ is correctable.
+\item \emph{BPT}: if $V=A\sqcup B\sqcup C$ with $A,B$ correctable, then $k\le|C|$.
+\end{itemize}
+
+\section{Upper bounds}
+\begin{lemma}[Separators and region growing]\label{sep}
+Let $H$ be any graph on $N$ vertices.
+\begin{itemize}
+\item[(i)] If $|B_H(v,r)|\le Cr^\beta$ with $\beta>1$ and $N\ge2$, then $H$ has a separator of size at most $s(N)=c_0N^{1-1/\beta}\ln N$ whose removal leaves components of size $\le N/2$. Here $c_0=\max\{4(2C)^{1/\beta},\,N_0^{1/\beta}/\ln2\}$, where $N_0=N_0(\beta,C)$ is the least integer such that $\lfloor (N/2C)^{1/\beta}\rfloor\ge\max\{1,\ln N\}$ for all $N\ge N_0$.
+\item[(ii)] For $R\ge\ln N$, deleting at most $(2\ln N/R)N$ vertices leaves components that each lie in a ball of $H$ of radius $<R$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Region growing. Fix $R\ge\ln N$ and put $\alpha=N^{1/R}-1$. Since $x=\ln N/R\le1$ and $e^x-1\le2x$ on $[0,1]$, we have $\alpha\le2\ln N/R$.
+Pick any remaining vertex $v$ and grow balls $B_r(v)$ in the graph of remaining vertices. If $|S_{r+1}|>\alpha|B_r|$ for every $r<R$, then $|B_R|>(1+\alpha)^R=N$, which is impossible. So some $r<R$ has $|S_{r+1}|\le\alpha|B_r|$. Delete $S_{r+1}$, set $B_r$ aside, and repeat on what remains. The pieces set aside have no edges to each other or to what remains. Each lies in a ball of $H$ of radius $<R$, because distances in a subgraph are at least those in $H$. In total at most $\alpha N\le(2\ln N/R)N$ vertices are deleted. This proves (ii).
+
+For (i) with $N\ge N_0$, take $R=\lfloor (N/2C)^{1/\beta}\rfloor\ge\max\{1,\ln N\}$. Each piece has at most $CR^\beta\le N/2$ vertices, and since $R\ge\frac12(N/2C)^{1/\beta}$ at most $4(2C)^{1/\beta}N^{1-1/\beta}\ln N$ vertices are deleted. For $2\le N<N_0$, delete all vertices: $N=N^{1/\beta}N^{1-1/\beta}\le (N_0^{1/\beta}/\ln 2)\,N^{1-1/\beta}\ln N$.
+\end{proof}
+Since balls of a subgraph lie inside balls of $G$, (i) applies to every subgraph of $G$.
+
+The proof of Theorem~\ref{A} follows the structure of Lu and Ding's proof (separator-last ordering, shell averaging, two partitions and the BPT bound; [LD, \S3]). The change is that their doubling separators are replaced by Lemma~\ref{sep}, and the second partition is taken inside the first deleted set, so that correctability is always witnessed by balls of $G$.
+
+\begin{theorem}\label{A}
+Let $\beta>1$. Under polynomial growth: (1) $d\le c_1n^{1-1/\beta}\ln n$; (2) $kd^{2/(\beta-1)}\le c_2\,n(\ln n)^{2+2/(\beta-1)}$.
+\end{theorem}
+\begin{proof}
+\emph{Ordering.} Every $W$ with $|W|=a$ has a vertex order in which every prefix has at most $F(a)\le\sum_i s(a/2^i)\le s(a)/(1-2^{-(1-1/\beta)})$ unvisited neighbours inside $W$. Order the separator last and recurse (a one-vertex piece is ordered trivially). The geometric sum converges because $\beta>1$.
+
+\emph{Prefix criterion} (Lu--Ding, Lemma 3.3; geometry-free). If every prefix $P$ of the order has $|\partial^+P|<d$, then $W$ is correctable. This follows by induction from Distance, Expansion and Trivial.
+
+(1) With $W=V$ there are no outside neighbours. So $d>F(n)$ would make $V$ correctable, contradicting $k\ge1$.
+
+(2) \emph{Correctable balls.} Fix $v,R$. By averaging there is $r'\in[R,2R]$ with $|S_{r'+1}|\le C3^\beta R^{\beta-1}$. Prefixes of $W=B(v,r')$ have outer boundary at most $F(C(2R)^\beta)+C3^\beta R^{\beta-1}\le c_3R^{\beta-1}\ln(c_4R)$. So all balls of radius $R^*\sim(d/\ln d)^{1/(\beta-1)}$ are correctable.
+
+If $R^*<\ln n$ the claim is trivial. Otherwise apply Lemma~\ref{sep}(ii) to $G$ with $R^*$: delete $S_1$, $|S_1|\le 2n\ln n/R^*$, and let $A=V\setminus S_1$. Each component of $A$ lies in a ball of radius $R^*$; components are non-adjacent, so $A$ is correctable by Union.
+
+Apply (ii) again to $G[S_1]$: delete $C$, $|C|\le4n\ln^2n/R^{*2}$, and let $B=S_1\setminus C$. Its components lie in balls of $G[S_1]$, hence of $G$, of radius $<R^*$. Any $G$-edge inside $S_1$ is an edge of $G[S_1]$, so components of $B$ are non-adjacent in $G$, and $B$ is correctable.
+
+BPT gives $k\le|C|$, which is (2).
+\end{proof}
+\begin{remark}
+BGKL (Remark 3.7) note that iterating a partition fails because correctability in an induced subgraph need not transfer to $G$. This is avoided here: the pieces of $B$ are correctable because they lie in balls that are correctable \emph{in $G$}.
+\end{remark}
+
+\section{The construction}
+\textbf{Base.} Let $X:\F^{X(0)}\to\F^{X(1)}\to\F^{X(2)}$ be a good qLDPC code with a bounded-degree square-complex structure: the balanced-product / Dinur--Hsieh--Lin--Vidick codes, in the form used by Lin--Wills--Hsieh (LWH, arXiv:2309.16104, \S2.3). It has $k(X)\ge\kappa|X(1)|$, and every cocycle (and every cycle) of weight $\le\alpha|X(1)|$ is a coboundary (boundary).
+
+\textbf{Subdivision} (LWH \S3). For odd $L$, every square becomes an $L\times L$ grid with coordinates $(i,j)$. Cells are labelled by parity: $X_L(0)$ = both even (X-stabilisers), $X_L(1)$ = one odd (qubits), $X_L(2)$ = both odd (Z-checks).
+
+Split the cells into regions: $S=\{i,j\le L-1\}$, $T=\{$exactly one of $i,j$ equals $L\}$, $U=\{i=j=L\}$. Their connected components correspond to $X(0)$, $X(1)$ and $X(2)$ respectively.
+
+The maps $F_i$ repeat each value over its component, and $F_1,F_2$ are zero on $S$. They are injective chain maps. Each $T$-component has $\ge L$ qubits. Each $S$-component is $Y_1\otimes Y_2$ with $Y_a$ a star tree of $\Delta_a\in[2,\Delta_{\max}]$ branches, plus boundary checks at the leaves.
+
+Geometrically (Figure~\ref{fig}), each base square becomes four $L\times L$ units, one at each corner $x$. The $S$-part of a unit is the quadrant at $x$; the $S$-component $S_x$ is the union of the quadrants at $x$ over all squares containing $x$. The $T$-lines are the two midlines. The $T$-component $T_e$ is the union of the half-midlines that start at the midpoint of the edge $e$. The $U$-point is the centre. For an $S$-component, its \emph{interior qubits} are its own qubits, and its \emph{boundary qubits} are the $T$-qubits that share an X-stabiliser with it. For a cochain $g$ we write $|g|_{\rm int}$ and $|g|_T$ for the weights of $g$ on these two sets.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}[scale=0.55]
+\fill[blue!10] (0,0) rectangle (3.9,3.9); \fill[blue!10] (4.1,0) rectangle (8,3.9);
+\fill[blue!10] (0,4.1) rectangle (3.9,8); \fill[blue!10] (4.1,4.1) rectangle (8,8);
+\draw[thick] (0,0) rectangle (8,8);
+\draw[very thick,red!70!black] (4,0)--(4,8); \draw[very thick,red!70!black] (0,4)--(8,4);
+\fill (4,4) circle (0.15);
+\foreach \p/\n in {{(0,0)}/x_1,{(8,0)}/x_2,{(8,8)}/x_3,{(0,8)}/x_4} \fill \p circle (0.1);
+\node[below left] at (0,0) {$x_1$}; \node[below right] at (8,0) {$x_2$};
+\node[above right] at (8,8) {$x_3$}; \node[above left] at (0,8) {$x_4$};
+\node at (2,2) {$S_{x_1}$}; \node at (6,2) {$S_{x_2}$}; \node at (6,6) {$S_{x_3}$}; \node at (2,6) {$S_{x_4}$};
+\node[below] at (4,0) {$e=x_1x_2$};
+\node[right,red!70!black] at (4,1.2) {$T_e$};
+\node[above right] at (4,4) {$U_f$};
+\draw[<->] (0,-1.1)--(4,-1.1); \node[below] at (2,-1.1) {$L$};
+\end{tikzpicture}
+\caption{One base square $f$ after subdivision. Shaded: the $S$-parts (corner quadrants); red: the $T$-lines; dot: the $U$-point. $T_e$ is the half-midline that starts at the midpoint of $e$; in each other square containing $e$ it continues the same way. Quadrants of $x$ in other squares join $S_{x}$ (a product of two star trees).}\label{fig}
+\end{figure}
+
+LWH Lemma 4.2 gives $k(X_L)=k(X)$, and LWH Claim 3.2 gives $n=|X_L(1)|=\Theta(L^2|X(1)|)$.
+
+\begin{prop}\label{P1}
+An interior 1-cocycle of an $S$-component is an interior coboundary.
+\end{prop}
+\begin{proof}
+A tree has $H^0=\F$ and $H^1=0$. By the K\"unneth formula, $H^1(Y_1\otimes Y_2)=0$. Z-checks of $S$ have odd coordinates $\le L-2$, so all their qubits lie in $S$.
+\end{proof}
+
+\begin{prop}\label{P2}
+For any interior 0-cochain $f$ on an $S$-component, one of $f$, $f+1$ (call it $f^*$) satisfies $|\delta f^*|_T\le K|\delta f|_{\rm int}$, with $K=2\Delta_{\max}^2$.
+\end{prop}
+\begin{proof}
+View the vertices as an $A\times B$ array, with $L\le|A|,|B|\le\Delta_{\max}L/2$. A non-constant row (a copy of a tree) contains a cut edge, so $|\delta f|_{\rm int}$ is at least the number of mixed rows, and at least the number of mixed columns.
+
+A 1 on a border vertex forces its row (or column) to be mixed or all-1. Each row has $\le\Delta_{\max}$ border positions, and so does each column. Each border vertex meets $\le2$ boundary qubits.
+
+\emph{Case (a): there is an all-1 row and an all-0 row.} Then every column is mixed, so $|\delta f|_{\rm int}\ge L$, while the total border is $\le\Delta_{\max}^2L$.
+
+\emph{Case (b): there is no all-1 row.} If there is no all-1 column, the border 1s number at most $2\Delta_{\max}|\delta f|_{\rm int}$. If some column is all 1, every row is mixed, so $|\delta f|_{\rm int}\ge L$; finish as in (a).
+
+\emph{Case (c): there is no all-0 row.} Apply (b) to $f+1$. The interior coboundary is unchanged.
+\end{proof}
+
+\begin{lemma}[Distance; replaces LWH Thm.~4.6]\label{D}
+Every cocycle $c$ of $X_L$ with $|c|\le\alpha L|X(1)|/(1+2K)$ is a coboundary. Dually the same holds for cycles. Hence $d(X_L)\ge\alpha L|X(1)|/(1+4\Delta_{\max}^2)$.
+\end{lemma}
+\begin{proof}
+\emph{Clean $S$.} On each $S$-component write $c|_{\rm int}=\delta f$ (Property~\ref{P1}) and replace $f$ by $f^*$ (Property~\ref{P2}). Set $c'=c+\sum\delta f^*$. Then $c'$ is a cocycle, it is cohomologous to $c$, it vanishes on $S$, and $|c'|\le(1+K)|c|$.
+
+\emph{Consistency.} A $T$-check acts on two $T$-qubits of one component and otherwise on $S$. So $c'$ is constant on each $T$-component, and $c'=F_1(\tilde c)$.
+
+\emph{Pull back.} $F_2\delta\tilde c=\delta c'=0$ and $F_2$ is injective, so $\tilde c$ is a cocycle. Also $|\tilde c|\le|c'|/L\le\alpha|X(1)|$.
+
+\emph{Base distance.} So $\tilde c=\delta g$, and therefore $c'=\delta F_0g$.
+\end{proof}
+
+\section{Theorem B}
+\begin{theorem}\label{B}
+For every $\beta>2$ there are explicit qLDPC families with $|B(v,r)|\le Cr^\beta$, not doubling, with $d=\Theta(n^{1-1/\beta}\log n)$ and $k=\Theta(n^{1-2/\beta}\log^2n)$. Both bounds of Theorem~\ref{A} are attained up to constants.
+\end{theorem}
+\begin{proof}
+Let $V=|X(1)|$.
+
+\emph{Metric comparison.} Let $\Gamma$ be the 1-skeleton of the base complex (on $X(0)$; maximum degree $D'$). Map each qubit $q$ to a base vertex $\varphi(q)$: $\varphi(q)=x$ for $q\in S_x$, and for $q\in T_e$ let $\varphi(q)$ be an endpoint of $e$. Let $g$ be the largest grid diameter of a listed generator, so a connectivity path of length $\ell$ gives a grid path of length $\le g\ell$. We claim:
+\begin{itemize}
+\item[(a)] $d_G(q,q')\le c_1L\,(d_\Gamma(\varphi q,\varphi q')+1)$;
+\item[(b)] $d_\Gamma(\varphi q,\varphi q')\le 4g\,d_G(q,q')/L+2$.
+\end{itemize}
+For (a): each $S_x$ and $T_e$ has connectivity diameter $O(L)$, and for an edge $e=xy$ both $S_x$ and $S_y$ meet $T_e$ through boundary checks.
+For (b): take a grid set $Z$ of diameter $<L/2$ and a point $p\in Z$. If $p$ is within $L/2$ of a corner $x$, all of $Z$ lies within $L$ of $x$, hence in $S_x$, so $\varphi\equiv x$ on $Z$. Otherwise $Z$ cannot pass through a corner of the square $f$ containing $p$, so it leaves $f$ only across a side $e$, and only to depth $<L/2$. Points there lie in the quadrants or on the half-midline $T_e$ at the endpoints of $e$. So every value of $\varphi$ on $Z$ is a corner of $f$, and these are pairwise at $\Gamma$-distance $\le2$. Cutting a grid path of length $\lambda$ into $\lceil2\lambda/L\rceil$ pieces of length $<L/2$ gives $d_\Gamma\le2(2\lambda/L+1)$, which is (b).
+
+\emph{Growth.} By (b), $B_G(q,r)$ only contains qubits $q'$ with $d_\Gamma(\varphi q,\varphi q')\le 4gr/L+2$. At most $\nu L^2$ qubits map to each base vertex, so $|B_G(q,r)|\le \nu L^2D'^{\,4gr/L+2}$.
+\begin{itemize}
+\item For $r\le L$ the ball lies in $O(1)$ units, which locally form a 2-dimensional grid with bounded branching, so $|B|=O(r^2)$.
+\item For $r\ge L$ write $j=r/L$. With $a=4g$, since $aj\ln D'-\beta\ln j$ is convex, the ratio $D'^{aj}/j^\beta$ on $[1,j_0]$ is largest at an endpoint. Here $j_0=\Theta(\log V)$ is where the upper bound reaches $n$, and beyond it $|B|\le n$. The condition at $j=1$ holds because $\beta>2$. The condition at $j_0$ is $n\le C'(j_0L)^\beta$, which holds if $V\le C''(\log V)^\beta L^{\beta-2}$.
+\end{itemize}
+Take $L\sim(V/\log^\beta V)^{1/(\beta-2)}$.
+
+\emph{Non-doubling.} Suppose the family were uniformly doubling. Since $|B|\le Cr^\beta$ with $\beta>2$, Lu--Ding [LD, Thm.~1.1(2)] would give $d=O(n^{1-1/\beta})$, contradicting $d=\Theta(n^{1-1/\beta}\log n)$ below. Where doubling fails can be seen directly. In the DHLV/LWH complexes, $\Gamma$ is a Cayley graph with expanding generators, so $|B_\Gamma(x,j)|\ge\min\{|X(0)|/2,(1+h)^j\}$ for some $h>0$. By (a), and since each $S_x$ has at least $L^2$ qubits, $|B_G(q,c_1L(j+1))|\ge L^2\min\{|X(0)|/2,(1+h)^j\}$. So balls grow exponentially in $r/L$, uniformly for $1\le j\le\log_{1+h}(|X(0)|/2)=\Theta(\log V)$. Doubling would instead force polynomial growth above scale $L$.
+
+\emph{Parameters.} $n=\Theta(L^\beta\log^\beta n)$, $k=\Theta(V)=\Theta(n^{1-2/\beta}\log^2n)$, and $d=\Theta(LV)=\Theta(n^{1-1/\beta}\log n)$ by Lemma~\ref{D} and Theorem~\ref{A}(1).
+
+\emph{Check.} $kd^{2/(\beta-1)}=\Theta(n\log^{2+2/(\beta-1)}n)$, which matches Theorem~\ref{A}(2).
+\end{proof}
+
+\section{Discussion}
+Under doubling, the Lu--Ding bounds hold without logs. Under polynomial growth alone, the extra factor is exactly the number of scales, $\Theta(\log n)$, at which the geometry is uniform but expanding. This is the same mechanism that sets the exponent $n^{1-1/d}\log n$ for SAT and resolution on growth-dimension-$d$ formulas (author's note on SAT and growth dimension, doi:10.5281/zenodo.25014182).
+
+Physically: modular hardware with polynomially many long-range links, arranged as an expander of patches, protects $\log n$ more distance than any doubling layout of the same growth.
+
+\textbf{Dependencies.}
+\begin{itemize}
+\item Existence of good square-complex qLDPC codes.
+\item LWH Lemma 4.2 and Claim 3.2.
+\item Lu--Ding Lemma 3.3 (prefix criterion) and Theorem 1.1(2) (used only to conclude non-doubling).
+\item The standard correctability facts.
+\end{itemize}
+Everything else is proved above.
+
+\textbf{Novelty.} We found no prior statement in Lu--Ding (2612.02388), Lu--Fu--Liu (2605.31441), BGKL (2307.03283), LWH (2309.16104), or a search of recent literature (26 Dec 2026). Corrections are welcome.
+
+\textbf{Use of AI tools.} Literature search, drafting and checking of proofs were done with the help of an AI assistant (Claude, Anthropic). The author has checked every statement and takes full responsibility for it.
+
+\begin{thebibliography}{9}\small
+\bibitem[LD]{} Y.~Lu and X.~Ding, \emph{Saturating intrinsic geometry constraints of quantum codes}, arXiv:2612.02388 (2026).
+\bibitem[LFL]{} Y.~Lu, E.~X.~Fu and Z.-W.~Liu, \emph{Intrinsic locality dimension of quantum codes}, arXiv:2605.31441 (2026).
+\bibitem[LWH]{} T.-C.~Lin, A.~Wills and M.-H.~Hsieh, \emph{Geometrically local quantum and classical codes from subdivision}, arXiv:2309.16104 (2024).
+\bibitem[BGKL]{} N.~Baspin, V.~Guruswami, A.~Krishna and R.~Li, \emph{Improved rate-distance trade-offs for quantum codes with restricted connectivity}, arXiv:2307.03283 (2023).
+\bibitem[BPT]{} S.~Bravyi, D.~Poulin and B.~Terhal, \emph{Tradeoffs for reliable quantum information storage in 2D systems}, PRL 104, 050503 (2010).
+\bibitem[DHLV]{} I.~Dinur, M.-H.~Hsieh, T.-C.~Lin and T.~Vidick, \emph{Good quantum LDPC codes with linear time decoders}, STOC 2023; arXiv:2206.07750.
+\bibitem[GLC]{} A.~Gournay and C.~Le Coz, \emph{Separation profile, isoperimetry, growth and compression}, Ann.\ Inst.\ Fourier (2023).
+\bibitem[A]{} A.~Andrews, \emph{How much can the new SAT algorithms save?}, Zenodo, doi:10.5281/zenodo.25014182 (2026).
+\end{thebibliography}
+\end{document}
